@@ -1,3 +1,12 @@
+// ПР8, вариант 15, задача 4: определить, какой массив больше по сумме элементов
+//
+// шпора по функциям:
+// Main - ввод длин и двух массивов, проверка длин, вывод
+// CompareSums - считает суммы A и B в одном цикле и пишет, какой массив больше
+// ReadNumber - выводит вопрос и читает целое число, пока не введут правильно
+// ReadSize - то же самое, но число должно быть больше нуля (для размеров)
+// ReadArray - создаёт одномерный массив и заполняет его с клавиатуры
+
 using System;
 
 namespace Task4
@@ -6,6 +15,7 @@ namespace Task4
     {
         static void Main()
         {
+            // длины ввожу отдельно, чтобы их проверить
             int sizeA = ReadSize("Размер массива A: ");
             int sizeB = ReadSize("Размер массива B: ");
 
@@ -16,6 +26,7 @@ namespace Task4
                 return;
             }
 
+            // заполняю оба массива
             int[] a = ReadArray(sizeA, "A");
             int[] b = ReadArray(sizeB, "B");
 
@@ -34,12 +45,14 @@ namespace Task4
             // длины равны, поэтому хватает одного цикла
             for (int i = 0; i < a.Length; i++)
             {
+                // один и тот же индекс i в обоих массивах
                 sumA += a[i];
                 sumB += b[i];
             }
 
             Console.WriteLine($"Сумма A = {sumA}, сумма B = {sumB}");
 
+            // сравниваю суммы, бывает и ничья
             if (sumA > sumB)
             {
                 Console.WriteLine("Больше массив A.");
@@ -56,25 +69,31 @@ namespace Task4
 
         static int ReadNumber(string message)
         {
+            // показываю вопрос без перехода на новую строку
             Console.Write(message);
+            // сюда TryParse запишет число
             int number;
 
             // спрашиваю, пока не введут целое число
             while (!int.TryParse(Console.ReadLine(), out number))
             {
+                // ввели буквы или пусто - прошу ещё раз
                 Console.Write("Нужно целое число: ");
             }
 
+            // число правильное, отдаю его
             return number;
         }
 
         static int ReadSize(string message)
         {
+            // сначала просто читаю число
             int size = ReadNumber(message);
 
             // размер не может быть нулевым или отрицательным
             while (size <= 0)
             {
+                // переспрашиваю, пока не будет больше нуля
                 size = ReadNumber("Размер должен быть больше нуля: ");
             }
 
@@ -83,10 +102,13 @@ namespace Task4
 
         static int[] ReadArray(int size, string name)
         {
+            // пустой массив нужной длины
             int[] array = new int[size];
 
+            // индексы от 0 до Length - 1
             for (int i = 0; i < array.Length; i++)
             {
+                // в подсказке показываю номер элемента
                 array[i] = ReadNumber($"{name}[{i}] = ");
             }
 
